@@ -1,0 +1,14 @@
+{
+  "format": "lcc-gateway-profile/1",
+  "name": "Orion BMS 2 - 0x6B1",
+  "bms": "Orion BMS 2 with a custom CAN message 0x6B1",
+  "description": "Create message 0x6B1 in the Orion utility: Pack DCL bytes 0-1, Pack CCL bytes 2-3, big-endian, 1 A per bit.",
+  "author": "",
+  "bitrate_kbps": 500,
+  "timeout_ms": 2000,
+  "fields": [
+    {"target": "dcl", "id": "0x6B1", "start_byte": 0, "length_bits": 16, "byte_order": "big"},
+    {"target": "ccl", "id": "0x6B1", "start_byte": 2, "length_bits": 16, "byte_order": "big"}
+  ],
+  "polls": []
+}

@@ -1,0 +1,16 @@
+{
+  "format": "lcc-gateway-profile/1",
+  "name": "can2 test 500k",
+  "bms": "Bench test: Pylon frames in, test frame 0x305 out",
+  "description": "Gateway sends 0x305 = 11 22 33 44 55 66 77 88 every second. Send 0x351 (bytes 2-3 charge limit, 4-5 discharge limit, 0.1 A) to change the Gen4 limits.",
+  "author": "",
+  "bitrate_kbps": 500,
+  "timeout_ms": 3000,
+  "fields": [
+    {"target": "ccl", "id": "0x351", "start_byte": 2, "length_bits": 16, "signed": true, "abs": true, "scale": 0.1},
+    {"target": "dcl", "id": "0x351", "start_byte": 4, "length_bits": 16, "signed": true, "abs": true, "scale": 0.1},
+    {"target": "charge_enable", "id": "0x35C", "start_byte": 0, "bit": 7, "length_bits": 1},
+    {"target": "discharge_enable", "id": "0x35C", "start_byte": 0, "bit": 6, "length_bits": 1}
+  ],
+  "polls": [ {"id": "0x305", "period_ms": 1000, "data": "11 22 33 44 55 66 77 88"} ]
+}

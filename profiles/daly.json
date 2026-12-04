@@ -1,0 +1,17 @@
+{
+  "format": "lcc-gateway-profile/1",
+  "name": "Daly Smart BMS CAN",
+  "bms": "Daly Smart BMS with CAN (request / reply, 29-bit)",
+  "description": "Polls data id 0x93 every 200 ms; reply 0x18934001 byte 1 = charge MOS, byte 2 = discharge MOS. Limits = gateway maxima while the MOS is on.",
+  "author": "",
+  "bitrate_kbps": 250,
+  "timeout_ms": 3000,
+  "fields": [
+    {"target": "alive", "id": "0x18934001", "extended": true, "start_byte": 0, "length_bits": 8},
+    {"target": "charge_enable", "id": "0x18934001", "extended": true, "start_byte": 1, "length_bits": 8},
+    {"target": "discharge_enable", "id": "0x18934001", "extended": true, "start_byte": 2, "length_bits": 8}
+  ],
+  "polls": [
+    {"id": "0x18930140", "extended": true, "period_ms": 200, "data": "00 00 00 00 00 00 00 00"}
+  ]
+}
